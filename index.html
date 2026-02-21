@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie?</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    margin-top: 100px;
+}
+
+#container {
+    position: relative;
+    height: 300px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yesBtn {
+    left: 40%;
+    top: 150px;
+}
+
+#noBtn {
+    left: 55%;
+    top: 150px;
+}
+</style>
+</head>
+<body>
+
+<h1>Would you like to watch a movie together? 🎬</h1>
+
+<div id="container">
+    <button id="yesBtn" onclick="yes()">Yes</button>
+    <button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<script>
+function yes() {
+    alert("Yay! I’ll pick a great movie 😊🍿");
+}
+
+function moveNo() {
+    var noBtn = document.getElementById("noBtn");
+    var container = document.getElementById("container");
+
+    var maxX = container.offsetWidth - noBtn.offsetWidth;
+    var maxY = container.offsetHeight - noBtn.offsetHeight;
+
+    var newX = Math.random() * maxX;
+    var newY = Math.random() * maxY;
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+}
+</script>
+
+</body>
+</html>
